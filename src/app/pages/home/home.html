@@ -1,0 +1,32 @@
+<div class="container py-4">
+    <h2 class="mb-4">🍽️ Our Menu</h2>
+
+    <app-food-upload></app-food-upload>
+
+    <div class="row">
+        @for (food of store.foods(); track food.id) {
+        <app-food-card [food]="food" (cardClick)="onCardClick($event)"></app-food-card>
+        } @empty {
+        <p class="text-muted">No dishes uploaded yet.</p>
+        }
+    </div>
+
+    @if (store.selectedFood(); as selected) {
+    <div class="modal d-block" style="background: rgba(0,0,0,0.6);" (click)="close()">
+        <div class="modal-dialog modal-lg modal-dialog-centered" (click)="$event.stopPropagation()">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ selected.name }}</h5>
+                    <button type="button" class="btn-close" (click)="close()"></button>
+                </div>
+                <div class="modal-body" style="height:450px;">
+                    <app-food3d-viewer [imageUrl]="selected.image"></app-food3d-viewer>
+                </div>
+                <div class="modal-footer">
+                    <small class="text-muted"><i class="bi bi-mouse me-1"></i>Drag to rotate 360°</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+</div>

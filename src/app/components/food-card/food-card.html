@@ -1,0 +1,8 @@
+<div class="col-md-4 col-lg-3 mb-4">
+    <div class="card h-100 shadow-sm border-0" role="button" (click)="cardClick.emit(food())">
+        <img [src]="food().image" class="card-img-top" style="height:180px;object-fit:cover;" />
+        <div class="card-footer bg-white border-0 text-center">
+            <small class="text-muted"><i class="bi bi-arrow-repeat me-1"></i>View in 360°</small>
+        </div>
+    </div>
+</div>
